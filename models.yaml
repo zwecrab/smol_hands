@@ -1,0 +1,20 @@
+# Model registry. Loader allowlist: MIT, Apache-2.0. Anything else (incl. unknown) is refused
+# unless --allow-research. Verify each licence on its model card before changing it.
+defaults:
+  - id: qwen3-vl-4b-instruct-q4km
+    role: vision+planner (M0 smoke test)
+    source: hf://bartowski/Qwen_Qwen3-VL-4B-Instruct-GGUF:Q4_K_M
+    licence: Apache-2.0
+    params: 4B
+    file_gb: null        # measured and filled on download
+    tiers: [A, B, C, D, E]
+
+candidates:   # evaluated in M1; not loadable until licence is verified
+  - {id: ui-tars-1.5-7b, role: desktop grounding baseline, licence: Apache-2.0, params: 7B, file_gb: null}
+  - {id: fara-7b,        role: web grounding (browser only), licence: MIT,       params: 7B, file_gb: null}
+  - {id: evocua,         role: desktop grounding, licence: unknown, params: null, file_gb: null}
+  - {id: scalecua,       role: desktop grounding, licence: unknown, params: null, file_gb: null}
+  - {id: opencua,        role: desktop grounding, licence: unknown, params: null, file_gb: null}
+
+research_only:  # never default
+  - {id: mage-vl-cowork-4b, licence: research-only, params: 4B, file_gb: null}
